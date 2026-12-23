@@ -104,12 +104,17 @@
     return ArTag.pickTarget(markers, { x: camera.videoWidth / 2, y: camera.videoHeight / 2 });
   }
 
+  // The player's name in a game (Phase 3, join.js), otherwise the number.
+  function nameOf(id) {
+    return typeof ArGame === 'undefined' ? `Player ${id}` : ArGame.label(id);
+  }
+
   function showMarkers(area) {
     const markers = [...seen.values()].map(({ marker }) => marker);
     const target = aimedAt(markers);
     crosshair.classList.toggle('locked', Boolean(target));
     targetName.hidden = !target;
-    if (target) targetName.textContent = `Player ${target.id}`;
+    if (target) targetName.textContent = nameOf(target.id);
 
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     const width = Math.round(outlines.clientWidth * ratio);

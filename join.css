@@ -1,0 +1,180 @@
+/* Phase 3: the join form, the player list and the connection message. Loaded after style.css. */
+
+/* The form is one layer over the whole page. */
+#join {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-y: auto;
+  padding: calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 24px);
+  background: #000;
+}
+
+/* The camera is on, so show it behind the form. */
+#start[hidden] ~ #join {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+#join-form {
+  width: 100%;
+  max-width: 340px;
+  margin: auto; /* in the middle, and a low screen can still scroll to the top */
+}
+
+#join h1 {
+  margin-bottom: 20px;
+  font-size: 32px;
+  text-align: center;
+}
+
+#join label {
+  display: block;
+  margin-bottom: 14px;
+  color: #c4c8cf;
+}
+
+#join input,
+#join select {
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin-top: 4px;
+  padding: 0 14px;
+  border: 1px solid #4a4f59;
+  border-radius: 12px;
+  background-color: #17191e;
+  color: #fff;
+  font: inherit;
+  font-size: 18px; /* below 16px an iPhone zooms in */
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#join input:focus,
+#join select:focus {
+  border-color: #fff;
+  outline: none;
+}
+
+#code {
+  letter-spacing: 0.3em;
+}
+
+#join-message {
+  min-height: 1.4em;
+  margin: 4px 0 12px;
+  color: #ff9d96;
+  line-height: 1.4;
+}
+
+#join-button,
+#continue {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #e53935;
+  color: #fff;
+  font-size: 18px;
+}
+
+#continue {
+  overflow: hidden;
+  margin-bottom: 24px;
+  background: #fff;
+  color: #111;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#join-button:disabled,
+#continue:disabled {
+  opacity: 0.6;
+}
+
+#practice {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+  padding: 12px;
+  color: #9ecbff;
+}
+
+/* While playing. The space above is for the camera messages, which can be three lines long. */
+#bar {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 76px);
+  left: calc(env(safe-area-inset-left) + 12px);
+  max-width: calc(100% - 24px);
+}
+
+#people-button {
+  margin: 0 8px 8px 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 16px;
+}
+
+#connection {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: #ffb300;
+  color: #111;
+}
+
+#connection:empty {
+  display: none;
+}
+
+#people {
+  overflow-y: auto;
+  width: 280px;
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  padding: 8px 14px 14px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.85);
+}
+
+#players {
+  margin-bottom: 12px;
+  list-style: none;
+}
+
+#players li {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #33363d;
+}
+
+#players span:nth-child(2) {
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  text-align: left; /* next to its number, also when it is written from right to left */
+}
+
+#players .online span:last-child {
+  color: #4be36a;
+}
+
+#players .offline {
+  color: #a3a8b1;
+}
+
+#leave {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #7a7f89;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+}
