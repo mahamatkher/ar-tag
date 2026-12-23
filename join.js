@@ -9,16 +9,16 @@ const ArGame = (() => {
   const LAPTOP = ['localhost:8100', '127.0.0.1:8100']; // the page was opened on the laptop itself
 
   const MESSAGES = {
-    wrong_code: 'Wrong game code. Look at the host\'s screen.',
+    wrong_code: 'Wrong game code. Scan the QR code on the host\'s screen, or type the code.',
     bad_name: 'Type a name of 1 to 12 characters, with at least one letter.',
     name_taken: 'Another player already has this name.',
     bad_number: 'Choose the number on your vest, 1 to 10.',
     number_taken: 'Another player already has this number.',
     game_full: 'The game is full.',
-    unknown_key: 'You are no longer in the game. Type the game code to join again.',
+    unknown_key: 'You are no longer in the game. Please join again.',
     too_many_tries: 'Too many wrong codes. Wait one minute, then try again.',
     by_host: 'The host removed you from the game.',
-    new_game: 'The host started a new game. Type the new code.',
+    new_game: 'The host started a new game. Scan the new QR code, or type the new code.',
     not_running: 'The game is not running. Ask the host to start it.',
     no_internet: 'This phone has no internet connection.',
     replaced: 'You are now playing in another tab or window.',
@@ -30,6 +30,7 @@ const ArGame = (() => {
   const nameField = element('name');
   const numberField = element('number');
   const codeField = element('code');
+  const codeRow = element('code-row');
   const message = element('join-message');
   const joinButton = element('join-button');
   const continueButton = element('continue');
@@ -43,6 +44,7 @@ const ArGame = (() => {
   let state = 'out'; // out: the form is open, joining, in, or lost: in the game but not connected
   let me = null; // { key, name, number }, while this page is in the game
   let players = [];
+  let linkCode = ''; // the game code from the QR code, until the laptop says that it is old
   let address = '';
   let socket = null;
   let attempt = 0; // counts connections, so that an old one cannot disturb a new one
@@ -177,6 +179,10 @@ const ArGame = (() => {
     me = null;
     players = [];
     people.hidden = true;
+    if (reason === 'wrong_code' || reason === 'new_game') {
+      linkCode = '';
+      codeField.value = '';
+    }
     message.textContent = reason ? MESSAGES[reason] || `The game refused: ${reason}` : '';
     fillIn();
     show();
@@ -210,6 +216,12 @@ const ArGame = (() => {
     return new URLSearchParams(location.search).has('practice');
   }
 
+  // The QR code on the host screen ends with the game code, for example #4821. Then nobody types it.
+  function readLink() {
+    const match = /^#(\d{4})$/.exec(location.hash);
+    linkCode = match ? match[1] : '';
+  }
+
   function fillIn() {
     const own = load('sessionStorage');
     const last = own.name ? own : load('localStorage');
@@ -220,6 +232,8 @@ const ArGame = (() => {
   function show() {
     const inGame = state === 'in' || state === 'lost';
     layer.hidden = inGame || isPractice();
+    codeRow.hidden = Boolean(linkCode);
+    if (linkCode) codeField.value = linkCode;
     joinButton.disabled = state === 'joining';
     joinButton.textContent = state === 'joining' ? 'Joining...' : 'Join game';
     const { key, name } = load('localStorage');
@@ -277,6 +291,11 @@ const ArGame = (() => {
     goOut();
   });
   window.addEventListener('popstate', show);
+  window.addEventListener('hashchange', () => { // a new QR code was scanned in this tab
+    readLink();
+    message.textContent = '';
+    show();
+  });
   peopleButton.addEventListener('click', () => {
     people.hidden = !people.hidden;
     show();
@@ -290,6 +309,7 @@ const ArGame = (() => {
     goOut();
   });
 
+  readLink();
   fillIn();
   const own = load('sessionStorage');
   if (own.key && !isPractice()) { // this tab was reloaded during a game
