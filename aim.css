@@ -1,0 +1,85 @@
+/* Phase 2: marker outlines, target name and range test. Loaded after style.css. */
+
+#outlines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#crosshair.locked {
+  stroke: #ff3b30;
+}
+
+#crosshair.locked .dot {
+  fill: #ff3b30;
+}
+
+#target {
+  position: absolute;
+  top: calc(50% + 48px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: #e53935;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#tools {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom) + 32px);
+  left: 12px;
+  right: 12px;
+  text-align: center;
+}
+
+#result {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 12px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+#result:empty {
+  display: none;
+}
+
+#test {
+  padding: 16px 32px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font-size: 18px;
+}
+
+#test:disabled {
+  opacity: 0.6;
+}
+
+#check {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom) + 104px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px;
+  color: #9ecbff;
+  white-space: nowrap;
+}
+
+/* A phone held sideways has little height, so the tools move to the corner. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #tools {
+    bottom: calc(env(safe-area-inset-bottom) + 16px);
+    left: auto;
+    right: calc(env(safe-area-inset-right) + 12px);
+    width: 230px;
+  }
+}

@@ -6,10 +6,12 @@
   <title>AR Tag</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="aim.css?v=2">
 </head>
 <body>
   <main id="game">
     <video id="camera" autoplay playsinline muted></video>
+    <canvas id="outlines" aria-hidden="true"></canvas>
 
     <svg id="crosshair" viewBox="0 0 64 64" aria-hidden="true">
       <circle cx="32" cy="32" r="18"/>
@@ -18,8 +20,20 @@
     </svg>
 
     <p id="status" role="status">Press Start to open the camera.</p>
+    <p id="target" hidden></p>
+
+    <div id="tools" hidden>
+      <p id="result" role="status"></p>
+      <button id="test" type="button">Test range</button>
+    </div>
+
+    <a id="check" href="selftest.html">Check this phone</a>
     <button id="start" type="button">Start camera</button>
   </main>
   <script src="app.js"></script>
+  <script src="lib/cv.js?v=2"></script>
+  <script src="lib/aruco.js?v=2"></script>
+  <script src="scanner.js?v=2"></script>
+  <script src="aim.js?v=2"></script>
 </body>
 </html>

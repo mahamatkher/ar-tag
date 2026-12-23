@@ -1,6 +1,6 @@
 'use strict';
 
-// Phase 1: rear camera preview. Phase 2 will read frames from `video`.
+// Phase 1: rear camera preview. Phase 2 (aim.js) reads frames from `video`.
 const video = document.getElementById('camera');
 const startButton = document.getElementById('start');
 const statusText = document.getElementById('status');
@@ -9,8 +9,8 @@ const CONSTRAINTS = {
   audio: false,
   video: {
     facingMode: { ideal: 'environment' }, // rear camera when there is one
-    width: { ideal: 1280 },
-    height: { ideal: 720 },
+    width: { ideal: 1920 }, // more detail, so markers can be read from further away
+    height: { ideal: 1080 },
   },
 };
 
