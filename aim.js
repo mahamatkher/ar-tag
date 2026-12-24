@@ -95,6 +95,7 @@
       if (turn - last.turn >= KEEP_SCANS) seen.delete(id);
     });
     turn += 1;
+    window.dispatchEvent(new Event('scan')); // readings.js counts them
     showMarkers(area);
     if (test) countLook(kind, aimedAt(markers));
   }

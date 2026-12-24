@@ -168,8 +168,16 @@ const ArGame = (() => {
       }
       goOut(answer.reason);
       return;
+    } else {
+      window.dispatchEvent(new CustomEvent('artag', { detail: answer })); // for the other files of this page
+      return;
     }
     show();
+  }
+
+  // For the other files of this page. Outside a game this does nothing.
+  function send(message) {
+    if (state === 'in') socket.send(JSON.stringify(message));
   }
 
   // Back to the form. The camera stays as it is.
@@ -302,7 +310,7 @@ const ArGame = (() => {
   });
   element('leave').addEventListener('click', () => {
     if (state === 'in') {
-      socket.send(JSON.stringify({ type: 'leave' }));
+      send({ type: 'leave' });
       forgetKey('localStorage', me.key);
     } // not connected: the laptop still keeps this player, so the form offers "Continue as ..."
     forgetKey('sessionStorage', me.key);
@@ -319,5 +327,5 @@ const ArGame = (() => {
     show();
   }
 
-  return { label };
+  return { label, send };
 })();
