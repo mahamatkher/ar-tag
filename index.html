@@ -6,6 +6,20 @@
   <title>AR Tag</title>
   <meta name="theme-color" content="#080d26">
   <link rel="icon" href="data:,">
+  <script>
+    // On a weak connection a file may not arrive. This asks for it again every second, until it is here.
+    var CV = {}; // lib/aruco.js needs it, also when lib/cv.js arrives later
+    addEventListener('error', ({ target: lost }) => {
+      const link = lost.src ? 'src' : 'href';
+      if (!lost[link]) return; // an error inside a script, not a lost file
+      setTimeout(() => {
+        const again = document.createElement(lost.localName);
+        if (link === 'href') again.rel = 'stylesheet';
+        again[link] = `${lost[link].split('?')[0]}?again=${Date.now()}`; // never a broken copy from the cache
+        lost.replaceWith(again);
+      }, 1000);
+    }, true);
+  </script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="look.css?v=7">
   <link rel="stylesheet" href="aim.css?v=6">
@@ -78,8 +92,8 @@
   <script src="lib/cv.js?v=2"></script>
   <script src="lib/aruco.js?v=2"></script>
   <script src="scanner.js?v=2"></script>
-  <script src="join.js?v=5"></script>
-  <script src="aim.js?v=6"></script>
+  <script src="join.js?v=8"></script>
+  <script src="aim.js?v=8"></script>
   <script src="readings.js?v=5"></script>
 </body>
 </html>

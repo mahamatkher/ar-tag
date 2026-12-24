@@ -80,7 +80,8 @@ const ArGame = (() => {
 
   async function findAddress() {
     if (LAPTOP.includes(location.host)) return `ws://${location.host}/ws`;
-    const reply = await fetch('config.json', { cache: 'no-store' });
+    const ask = () => fetch('config.json', { cache: 'no-store' });
+    const reply = await ask().catch(ask); // on a weak connection it may get lost once
     if (!reply.ok) throw new Error(`config.json: HTTP ${reply.status}`);
     const { server } = await reply.json();
     if (!server.startsWith('wss://')) throw new Error('config.json: the address must start with wss://');

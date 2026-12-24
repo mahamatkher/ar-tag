@@ -4,6 +4,7 @@
 // app.js opens, stops and reopens the camera. This file only watches the video element.
 (() => {
   const PAUSE_MS = 30; // rest between scans, so the phone stays cool
+  const RETRY_MS = 1000; // when a file did not arrive
   const KEEP_SCANS = 4; // a marker may be missed once in its view before its name disappears
   const TEST_LOOKS = 15; // one look = a 'centre' scan and a 'wide' scan
   const GOOD_PERCENT = 80;
@@ -23,17 +24,41 @@
   const workPen = work.getContext('2d', { willReadFrequently: true });
 
   let scanners = null;
+  let hint = 'Loading marker reading...'; // shown until the player tests the range
   let on = false; // is the camera picture running?
   let turn = 0;
   let seen = new Map(); // player number -> { marker, turn }
   let test = null;
 
-  async function loadScanners() {
-    const reply = await fetch('dictionary.json?v=2');
-    if (!reply.ok) throw new Error(`dictionary.json: HTTP ${reply.status}`);
-    const dictionary = await reply.json();
-    // One scanner per view, because each keeps buffers for its own picture size.
-    scanners = { centre: new ArTag.Scanner(dictionary), wide: new ArTag.Scanner(dictionary) };
+  // index.html asks again for a script that did not arrive.
+  function missingScript() {
+    if (!window.CV || !CV.findContours) return 'cv.js';
+    if (!window.AR || !AR.Detector) return 'aruco.js';
+    return typeof ArTag === 'undefined' ? 'scanner.js' : null;
+  }
+
+  // Tries again until every file is here, so nobody has to reload the page on a weak connection.
+  async function loadScanners(cache = 'default') {
+    if (scanners) return;
+    setTimeout(loadScanners, RETRY_MS, 'reload');
+    let file = missingScript();
+    try {
+      if (file) throw new Error('not here yet');
+      file = 'dictionary.json';
+      const reply = await fetch('dictionary.json?v=2', { cache });
+      if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
+      const dictionary = await reply.json();
+      if (scanners) return; // another try was faster
+      // One scanner per view, because each keeps buffers for its own picture size.
+      scanners = { centre: new ArTag.Scanner(dictionary), wide: new ArTag.Scanner(dictionary) };
+      hint = 'Aim at a marker.';
+      on = false; // tick() starts the marker reading
+    } catch (error) {
+      console.warn(`Marker reading waits for ${file}:`, error);
+      if (scanners) return;
+      hint = `Still loading ${file}... Weak connection?`;
+      if (on) result.textContent = hint;
+    }
   }
 
   async function keepScreenOn() {
@@ -53,7 +78,7 @@
     tools.hidden = !on;
     if (scanners) showMarkers(null); // clears old outlines and the old name
     if (on) {
-      result.textContent = scanners ? 'Aim at a marker.' : 'Marker reading did not load. Reload the page.';
+      result.textContent = hint;
       keepScreenOn();
     }
   }
@@ -170,5 +195,6 @@
     testButton.disabled = false;
   }
 
-  loadScanners().catch((error) => console.warn('Marker reading did not load:', error)).then(tick);
+  loadScanners();
+  tick();
 })();
