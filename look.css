@@ -97,3 +97,10 @@ button {
 #crosshair .dot {
   fill: var(--mint);
 }
+
+/* On the smallest screens a long camera message must not reach the Players button. */
+@media (max-width: 340px) {
+  #status {
+    font-size: 13px;
+  }
+}
