@@ -7,12 +7,12 @@
   display: flex;
   overflow-y: auto;
   padding: calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 24px);
-  background: #000;
+  background: var(--wall);
 }
 
 /* The camera is on, so show it behind the form. */
 #start[hidden] ~ #join {
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(8, 14, 38, 0.8);
 }
 
 #join-form {
@@ -22,15 +22,29 @@
 }
 
 #join h1 {
-  margin-bottom: 20px;
-  font-size: 32px;
+  font: 800 52px/1 var(--title);
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+#join h1 b {
+  color: var(--mint);
+}
+
+#join h1 + p {
+  margin: 4px 0 20px;
+  color: var(--soft);
   text-align: center;
 }
 
 #join label {
   display: block;
   margin-bottom: 14px;
-  color: #c4c8cf;
+  color: var(--soft);
+  font: 700 14px/1.4 var(--title);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 #join input,
@@ -40,12 +54,11 @@
   height: 50px;
   margin-top: 4px;
   padding: 0 14px;
-  border: 1px solid #4a4f59;
-  border-radius: 12px;
-  background-color: #17191e;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: #0b1230;
   color: #fff;
-  font: inherit;
-  font-size: 18px; /* below 16px an iPhone zooms in */
+  font: 18px system-ui, sans-serif; /* below 16px an iPhone zooms in */
   user-select: text;
   -webkit-user-select: text;
 }
@@ -55,8 +68,8 @@
   appearance: none;
   -webkit-appearance: none;
   background-image:
-    linear-gradient(45deg, transparent 50%, #c4c8cf 50%),
-    linear-gradient(135deg, #c4c8cf 50%, transparent 50%);
+    linear-gradient(45deg, transparent 50%, var(--mint) 50%),
+    linear-gradient(135deg, var(--mint) 50%, transparent 50%);
   background-position: right 20px center, right 14px center;
   background-size: 6px 6px;
   background-repeat: no-repeat;
@@ -64,8 +77,14 @@
 
 #join input:focus,
 #join select:focus {
-  border-color: #fff;
-  outline: none;
+  border-color: var(--mint);
+  outline: 1px solid var(--mint);
+  outline-offset: 0;
+}
+
+#join input::placeholder {
+  color: #93a1cb;
+  opacity: 1;
 }
 
 #code:not(:placeholder-shown) {
@@ -75,28 +94,29 @@
 #join-message {
   min-height: 1.4em;
   margin: 4px 0 12px;
-  color: #ff9d96;
+  color: #ffb4ae;
   line-height: 1.4;
 }
 
 #join-button,
 #continue {
   display: block;
+  position: relative;
   width: 100%;
-  padding: 16px;
+  padding: 14px 16px;
   border: 0;
-  border-radius: 999px;
-  background: #e53935;
-  color: #fff;
-  font-size: 18px;
 }
 
 #continue {
   overflow: hidden;
   margin-bottom: 24px;
-  background: #fff;
-  color: #111;
+  border: 2px solid var(--mint);
+  border-radius: 8px;
+  background: rgba(94, 234, 212, 0.1);
+  color: #fff;
+  font-size: 18px;
   text-overflow: ellipsis;
+  text-transform: none; /* a name stays as it was typed */
   white-space: nowrap;
 }
 
@@ -108,9 +128,37 @@
 #practice {
   display: block;
   width: fit-content;
-  margin: 12px auto 0;
-  padding: 12px;
-  color: #9ecbff;
+  margin: 10px auto 0;
+  padding: 14px;
+  color: var(--mint);
+}
+
+/* A phone held sideways has little height, so the three fields stand side by side. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #join {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  #join-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end; /* one label may need two lines */
+    gap: 0 16px;
+    max-width: 720px;
+  }
+
+  #join-form > :not(label) {
+    grid-column: 1 / -1;
+  }
+
+  #join h1 {
+    font-size: 40px;
+  }
+
+  #join h1 + p {
+    margin-bottom: 12px;
+  }
 }
 
 /* While playing. The space above is for the camera messages, which can be three lines long. */
@@ -122,22 +170,27 @@
 }
 
 #people-button {
-  margin: 0 8px 8px 0;
-  padding: 10px 16px;
+  position: relative;
+  min-height: 44px;
+  margin: 0 12px 8px 4px;
+  padding: 0 18px;
   border: 0;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.65);
   color: #fff;
-  font-size: 16px;
+  font-size: 17px;
 }
 
 #connection {
   display: inline-block;
-  margin-bottom: 8px;
+  position: relative;
+  margin: 0 4px 8px;
   padding: 10px 14px;
-  border-radius: 20px;
-  background: #ffb300;
   color: #111;
+  font-size: 15px;
+}
+
+#connection::before {
+  border-color: #fff;
+  background: #ffb300;
 }
 
 #connection:empty {
@@ -150,8 +203,10 @@
   max-width: 100%;
   max-height: calc(100vh - 150px);
   padding: 8px 14px 14px;
-  border-radius: 16px;
-  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--mint);
+  border-radius: 0 0 10px 10px;
+  background: rgba(8, 14, 38, 0.92);
 }
 
 #players {
@@ -164,7 +219,12 @@
   grid-template-columns: 28px 1fr auto;
   gap: 8px;
   padding: 8px 0;
-  border-bottom: 1px solid #33363d;
+  border-bottom: 1px solid rgba(150, 180, 255, 0.2);
+}
+
+#players span:first-child {
+  color: var(--mint);
+  font-weight: 700;
 }
 
 #players span:nth-child(2) {
@@ -177,16 +237,32 @@
   color: #4be36a;
 }
 
-#players .offline {
-  color: #a3a8b1;
+#players .offline span {
+  color: #a3aecb;
 }
 
 #leave {
   width: 100%;
   padding: 12px;
-  border: 1px solid #7a7f89;
-  border-radius: 999px;
+  border: 1px solid var(--soft);
+  border-radius: 8px;
   background: transparent;
   color: #fff;
   font-size: 16px;
+}
+
+/* Held sideways, the message stays beside the button, because below it would cover the crosshair. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #bar {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    top: calc(env(safe-area-inset-top) + 60px);
+    justify-items: start;
+    align-items: start;
+  }
+
+  #people {
+    grid-column: 1 / -1;
+    max-height: calc(100vh - 124px);
+  }
 }

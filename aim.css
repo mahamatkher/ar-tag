@@ -21,13 +21,15 @@
   top: calc(50% + 48px);
   left: 50%;
   transform: translateX(-50%);
-  padding: 6px 18px;
-  border-radius: 999px;
-  background: #e53935;
+  padding: 5px 20px;
   font-size: 20px;
-  font-weight: 700;
   white-space: nowrap;
   pointer-events: none;
+}
+
+#target::before {
+  border-color: #fff;
+  background: #d81f3c;
 }
 
 #tools {
@@ -43,8 +45,8 @@
   max-width: 100%;
   margin: 0 auto 12px;
   padding: 8px 14px;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.65);
+  border-radius: 8px;
+  background: var(--panel);
 }
 
 #result:empty {
@@ -52,12 +54,15 @@
 }
 
 #test {
-  padding: 16px 32px;
-  border: 0;
-  border-radius: 999px;
-  background: #fff;
-  color: #111;
-  font-size: 18px;
+  width: 92px;
+  height: 92px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: rgba(8, 14, 38, 0.7);
+  box-shadow: 0 0 0 5px rgba(8, 14, 38, 0.35);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.1;
 }
 
 #test:disabled {
@@ -69,8 +74,8 @@
   bottom: calc(env(safe-area-inset-bottom) + 104px);
   left: 50%;
   transform: translateX(-50%);
-  padding: 12px;
-  color: #9ecbff;
+  padding: 14px;
+  color: var(--mint);
   white-space: nowrap;
 }
 
@@ -79,7 +84,18 @@
   #tools {
     bottom: calc(env(safe-area-inset-bottom) + 16px);
     left: auto;
-    right: calc(env(safe-area-inset-right) + 12px);
-    width: 230px;
+    right: calc(env(safe-area-inset-right) + 16px);
+    width: 200px;
+    text-align: right;
+  }
+
+  #result {
+    margin-right: 0;
+  }
+
+  #test {
+    width: 80px;
+    height: 80px;
+    font-size: 15px;
   }
 }

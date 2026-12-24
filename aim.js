@@ -128,7 +128,7 @@
     pen.clearRect(0, 0, outlines.clientWidth, outlines.clientHeight);
     pen.lineWidth = 3;
     for (const marker of markers) {
-      pen.strokeStyle = marker === target ? '#ff3b30' : '#0f0';
+      pen.strokeStyle = marker === target ? '#ff3b30' : '#5eead4';
       pen.beginPath();
       for (const { x, y } of marker.corners) {
         pen.lineTo((x - area.x) * area.scale, (y - area.y) * area.scale);

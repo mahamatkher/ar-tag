@@ -1,0 +1,99 @@
+/* The look of the game: colours, letters and slanted labels. Loaded after style.css, before aim.css and join.css. */
+
+:root {
+  --wall:
+    linear-gradient(115deg, transparent 60%, rgba(130, 170, 255, 0.1) 60% 80%, transparent 80%),
+    linear-gradient(165deg, #080d26, #1c3582);
+  --panel: rgba(8, 14, 38, 0.84); /* dark enough for white text in front of a white wall */
+  --line: rgba(150, 180, 255, 0.4);
+  --soft: #b9c5e6;
+  --mint: #5eead4;
+  --title: 'Avenir Next Condensed', Bahnschrift, sans-serif-condensed, system-ui, sans-serif; /* already on the phone */
+}
+
+body {
+  background: var(--wall);
+}
+
+button,
+#status,
+#target {
+  font-family: var(--title);
+  font-weight: 700;
+}
+
+button {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* The slanted shape lies behind the text, so the text itself stays straight. */
+#status,
+#target,
+#connection,
+#people-button,
+#start,
+#join-button {
+  isolation: isolate;
+  border-radius: 0;
+  background: none;
+}
+
+#status::before,
+#target::before,
+#connection::before,
+#people-button::before,
+#start::before,
+#join-button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  transform: skewX(-10deg);
+  border-left: 4px solid var(--mint);
+  background: var(--panel);
+}
+
+#start,
+#join-button {
+  color: #04212b;
+  font-size: 20px;
+}
+
+#start::before,
+#join-button::before {
+  border: 0;
+  background: linear-gradient(#86f7e5, #34d3bd);
+}
+
+#start:active::before,
+#join-button:active::before {
+  background: #34d3bd;
+}
+
+/* Between these margins the longest message has three lines, which fit above the Players button. */
+#status {
+  top: calc(env(safe-area-inset-top) + 10px);
+  right: auto;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 40px);
+  padding: 5px 16px;
+  transform: translateX(-50%);
+  font-size: 15px;
+  line-height: 1.2;
+  text-shadow: none;
+}
+
+#crosshair {
+  stroke: var(--mint);
+}
+
+#crosshair .dot {
+  fill: var(--mint);
+}

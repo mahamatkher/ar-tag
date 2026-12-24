@@ -1,13 +1,18 @@
 body {
+  min-height: 100vh;
+  box-sizing: border-box;
   margin: 0;
   padding: 24px;
-  background: #000;
+  background: linear-gradient(165deg, #080d26, #1c3582) fixed;
   color: #fff;
   font: 16px/1.5 system-ui, sans-serif;
 }
 
 h1 {
-  font-size: 24px;
+  margin: 0 0 16px;
+  color: #5eead4;
+  font: 800 32px/1.1 'Avenir Next Condensed', Bahnschrift, sans-serif-condensed, system-ui, sans-serif;
+  text-transform: uppercase;
 }
 
 ul {
@@ -18,6 +23,7 @@ li {
   margin: 6px 0;
 }
 
+li::marker,
 a {
-  color: #9ecbff;
+  color: #5eead4;
 }
